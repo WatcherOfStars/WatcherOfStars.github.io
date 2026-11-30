@@ -205,6 +205,39 @@ body::before {
   justify-content: center; /* Horizontally centers the divs */
 }
 
+.section-inner > *,
+.container > * {
+  min-width: 0;
+}
+
+.section-description {
+  overflow-wrap: anywhere;
+}
+
+.container {
+  flex-wrap: wrap;
+}
+
+.container > .media-frame {
+  flex: 1 1 0;
+}
+
+@media (max-width: 48rem) {
+  .container:has(> .media-frame) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .container > .media-frame {
+    flex: none;
+    width: 100%;
+  }
+
+  .animated-header {
+    width: 100% !important;
+  }
+}
+
 @media (max-width: 40rem) {
   .site-header,
   .portfolio-section {
